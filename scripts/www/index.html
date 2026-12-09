@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#245c46">
+  <meta name="description" content="安管人员考试模拟练习，包含单选题、多选题和判断题，支持分组练习、自动判题、错题重练和本地续答。">
+  <title>安管人员考试练习</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="返回练习首页">
+        <span class="brand-mark" aria-hidden="true">安</span>
+        <span class="brand-copy">
+          <strong>安管人员考试练习</strong>
+          <small>安全生产管理人员知识题库</small>
+        </span>
+      </button>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-button is-active" id="home-nav" type="button">练习首页</button>
+        <button class="nav-button" id="mistakes-nav" type="button">
+          错题库 <span class="nav-count" id="header-pending-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="storage-warning" id="storage-warning" role="status" hidden></div>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <section id="home-view" aria-labelledby="home-title">
+      <div class="overview-panel">
+        <div class="overview-heading">
+          <div>
+            <p class="section-kicker">600 道真实题库</p>
+            <h1 id="home-title">安管人员考试模拟练习</h1>
+            <p class="overview-description">每组 20 题，答完自动判题。学习进度和错题记录仅保存在当前设备。</p>
+          </div>
+          <button class="button button-primary continue-button" id="continue-button" type="button">
+            <span id="continue-label">开始练习</span>
+            <small id="last-session-description">从第 1 组开始</small>
+          </button>
+        </div>
+        <dl class="stats-grid" aria-label="学习统计">
+          <div class="stat-item">
+            <dt>题库总数</dt>
+            <dd id="stat-total">600</dd>
+          </div>
+          <div class="stat-item">
+            <dt>已答题目</dt>
+            <dd id="stat-answered">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt>答对题目</dt>
+            <dd id="stat-correct">0</dd>
+          </div>
+          <div class="stat-item stat-attention">
+            <dt>待重练错题</dt>
+            <dd id="stat-pending">0</dd>
+          </div>
+        </dl>
+      </div>
+
+      <section class="groups-section" aria-labelledby="groups-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="groups-title">选择练习题组</h2>
+            <p>共 30 组，每组含单选 8 题、多选 4 题、判断 8 题。</p>
+          </div>
+          <span class="section-note">各题组进度独立保存</span>
+        </div>
+        <div class="group-grid" id="group-grid"></div>
+      </section>
+    </section>
+
+    <section id="quiz-view" class="quiz-view" aria-labelledby="question-stem" hidden>
+      <div class="quiz-toolbar">
+        <button class="button button-quiet" id="quiz-back" type="button">返回选题</button>
+        <div class="quiz-position">
+          <strong id="quiz-title">第 1 组</strong>
+          <span id="quiz-progress-text">第 1 / 20 题</span>
+        </div>
+        <span class="answered-label" id="quiz-answered-text">已答 0 题</span>
+      </div>
+
+      <article class="question-panel">
+        <header class="question-meta">
+          <span class="type-badge" id="question-type">单选题</span>
+          <span id="question-number">大纲编号 1</span>
+        </header>
+        <h1 class="question-stem" id="question-stem"></h1>
+        <p class="multiple-hint" id="multiple-hint" hidden>请选择全部正确选项，少选或错选均判为错误。</p>
+        <div class="options-list" id="options-list" aria-label="答题选项"></div>
+        <div class="submit-row" id="multiple-actions" hidden>
+          <button class="button button-primary" id="submit-multiple" type="button">提交答案</button>
+        </div>
+
+        <section class="feedback" id="feedback" aria-live="polite" hidden>
+          <h2 id="feedback-title"></h2>
+          <dl class="answer-summary">
+            <div>
+              <dt>本人答案</dt>
+              <dd id="feedback-user-answer"></dd>
+            </div>
+            <div>
+              <dt>正确答案</dt>
+              <dd id="feedback-correct-answer"></dd>
+            </div>
+          </dl>
+          <div class="basis-block">
+            <h3>答案依据</h3>
+            <p id="feedback-basis"></p>
+          </div>
+        </section>
+      </article>
+
+      <div class="question-actions">
+        <button class="button button-secondary" id="prev-question" type="button">上一题</button>
+        <button class="button button-primary" id="next-question" type="button">下一题</button>
+      </div>
+    </section>
+
+    <section id="complete-view" class="complete-view" aria-labelledby="complete-title" hidden>
+      <div class="completion-panel">
+        <p class="section-kicker">本组练习已完成</p>
+        <h1 id="complete-title">第 1 组练习结果</h1>
+        <p id="complete-description">本组 20 题均已完成作答。</p>
+        <dl class="completion-stats">
+          <div>
+            <dt>答对</dt>
+            <dd id="complete-correct">0</dd>
+          </div>
+          <div>
+            <dt>答错</dt>
+            <dd id="complete-wrong">0</dd>
+          </div>
+          <div>
+            <dt>待重练</dt>
+            <dd id="complete-pending">0</dd>
+          </div>
+        </dl>
+        <div class="completion-actions">
+          <button class="button button-primary" id="complete-next" type="button">下一组</button>
+          <button class="button button-secondary" id="complete-retry" type="button">重练本组错题</button>
+          <button class="button button-quiet" id="complete-home" type="button">返回选题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mistakes-view" aria-labelledby="mistakes-title" hidden>
+      <div class="section-heading mistakes-heading">
+        <div>
+          <h1 id="mistakes-title">分类错题库</h1>
+          <p>答错自动收录，答对一题即移除一题；全部答对后可重新开始答题。</p>
+        </div>
+        <button class="button button-primary" id="start-retry" type="button">开始答错题</button>
+      </div>
+
+      <div class="filter-panel" aria-label="错题筛选">
+        <div class="filter-field">
+          <label for="mistake-type-filter">题目类型</label>
+          <select id="mistake-type-filter">
+            <option value="all">全部题型</option>
+            <option value="single">单选题</option>
+            <option value="multiple">多选题</option>
+            <option value="judge">判断题</option>
+          </select>
+        </div>
+        <p class="filter-result" id="mistake-count" aria-live="polite">共 0 题</p>
+      </div>
+
+      <div class="mistake-list" id="mistake-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>进度保存在本机浏览器，清理浏览器数据前请注意保留记录。</span>
+    <button class="text-button danger-text" id="reset-progress" type="button">清空本机记录</button>
+  </footer>
+
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">确认清空本机记录</h2>
+      <p id="reset-description">所有题组进度、答题结果和错题历史都将被删除，此操作无法撤销。</p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" value="cancel">取消</button>
+        <button class="button button-danger" id="confirm-reset" value="confirm">确认清空</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用浏览器 JavaScript 后使用答题功能。</noscript>
+</body>
+</html>
